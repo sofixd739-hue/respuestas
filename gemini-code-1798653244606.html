@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mensajes de Respuesta Rápida | 3D Town & i180 Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Itim&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F3EB;
+      --card: #FFFFFF;
+      --text: #5A5E4B;
+      --text-muted: #787C6A;
+      --primary: #7B5EA7;
+      --primary-hover: #674B91;
+      --accent: #B69CD1;
+      --secondary: #8D917A;
+      --border: #E5E2D5;
+      --badge-bg: #EFEAF6;
+      --badge-text: #674B91;
+      --font-title: 'Fredoka', 'Itim', 'Public Sans', sans-serif;
+      --font-main: 'Itim', 'Public Sans', sans-serif;
+      --radius: 16px;
+      --shadow: 0 4px 14px rgba(90, 94, 75, 0.08);
+    }
+
+    body.theme-i180 {
+      --bg: #FFFFFF;
+      --card: #F8F9FA;
+      --text: #23282b;
+      --text-muted: #5A6266;
+      --primary: #23282b;
+      --primary-hover: #111416;
+      --accent: #23282b;
+      --secondary: #4A5256;
+      --border: #E0E3E5;
+      --badge-bg: #23282b;
+      --badge-text: #FFFFFF;
+      --font-title: 'Public Sans', system-ui, -apple-system, sans-serif;
+      --font-main: 'Public Sans', system-ui, -apple-system, sans-serif;
+      --shadow: 0 4px 14px rgba(35, 40, 43, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-main);
+      min-height: 100vh;
+      padding: 18px 14px 56px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-info h1 {
+      font-family: var(--font-title);
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-info p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .business-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 640px) {
+      .business-switch {
+        display: flex;
+        width: auto;
+      }
+    }
+
+    .switch-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Public Sans', system-ui, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .switch-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .controls {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .search-box {
+      flex: 1 1 auto;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: 'Public Sans', system-ui, sans-serif;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-family: 'Public Sans', system-ui, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-outline {
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    .btn-danger {
+      background: #FEE2E2;
+      color: #B91C1C;
+    }
+    .btn-danger:hover { background: #FECACA; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 8px;
+      padding-bottom: 4px;
+      margin-bottom: 18px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    @media (min-width: 640px) {
+      .tabs { flex-wrap: wrap; overflow-x: visible; }
+    }
+
+    .tab {
+      flex: 0 0 auto;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: 'Public Sans', system-ui, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-family: var(--font-title);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-family: 'Public Sans', system-ui, sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-body {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-actions-right {
+      display: flex;
+      gap: 6px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 16px;
+      color: var(--text-muted);
+      background: var(--card);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h2 {
+      font-family: var(--font-title);
+      margin-bottom: 14px;
+      color: var(--primary);
+    }
+
+    .form-group { margin-bottom: 14px; }
+
+    .form-group label {
+      display: block;
+      font-family: 'Public Sans', system-ui, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Public Sans', system-ui, sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .form-group textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .wa-helper {
+      margin-top: 6px;
+      display: inline-flex;
+      font-size: 0.82rem;
+      color: var(--primary);
+      cursor: pointer;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      font-family: 'Public Sans', system-ui, sans-serif;
+      padding: 0;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-family: 'Public Sans', system-ui, sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer button { margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-info">
+        <h1 id="brandTitle">3D Town</h1>
+        <p id="brandSubtitle">Respuestas rápidas • WhatsApp: 351 636-2618</p>
+      </div>
+      <div class="business-switch" role="tablist" aria-label="Cambiar emprendimiento">
+        <button class="switch-btn active" id="switch3d" onclick="switchBusiness('3dtown')">3D Town</button>
+        <button class="switch-btn" id="switchI180" onclick="switchBusiness('i180')">i180 Store</button>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar mensaje por producto o texto..." oninput="renderMessages()" />
+      </div>
+      <button class="btn btn-primary" onclick="openModal()">+ Nuevo mensaje</button>
+    </div>
+
+    <div class="tabs" id="categoryTabs"></div>
+
+    <div class="grid" id="messagesGrid"></div>
+
+    <footer>
+      <p>Todo lo que agregues o edites se guarda automáticamente en tu navegador.</p>
+      <button class="btn btn-outline btn-sm" onclick="resetCurrentBusiness()">Restaurar mensajes originales</button>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h2 id="modalTitle">Nuevo mensaje</h2>
+      <form id="messageForm" onsubmit="saveMessage(event)">
+        <input type="hidden" id="editId" />
+        <div class="form-group">
+          <label for="msgTitle">Título</label>
+          <input type="text" id="msgTitle" required placeholder="Ej: Lámpara Luna - Amable" />
+        </div>
+        <div class="form-group">
+          <label for="msgCategory">Categoría</label>
+          <select id="msgCategory"></select>
+        </div>
+        <div class="form-group">
+          <label for="msgText">Mensaje</label>
+          <textarea id="msgText" required placeholder="Escribí acá la respuesta lista para copiar y pegar..."></textarea>
+          <button type="button" class="wa-helper" onclick="insertWhatsApp()">+ Insertar link de WhatsApp de este emprendimiento</button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const BUSINESSES = {
+      '3dtown': {
+        name: '3D Town',
+        phoneDisplay: '351 636-2618',
+        waLink: 'https://wa.me/5493516362618',
+        themeClass: '',
+        categories: ['Todos', 'Productos', 'Seguimiento', 'Entregas e Info', 'A medida'],
+        defaults: [
+          {
+            id: '3d-1',
+            title: 'Juego de pastas - Amable',
+            category: 'Productos',
+            text: '¡Hola! ¿Cómo estás? Gracias por escribir. El juego de pastas sale $29.000 (el mismo precio publicado). Estamos por zona Ruta 20 y podemos coordinar entrega en el Chango Más de Ruta 20 o mandarlo por Uber Envíos. Si te gusta y querés avanzar, escribime por WhatsApp al 351 636-2618 (https://wa.me/5493516362618) así coordinamos bien la demora y cualquier detalle. Si tenés alguna duda antes, decime nomás.'
+          },
+          {
+            id: '3d-2',
+            title: 'Juego de pastas - Corta',
+            category: 'Productos',
+            text: '¡Hola! Sale $29.000 (precio publicado). Zona Ruta 20, entrega en Chango Más de Ruta 20 o Uber Envíos. Si te interesa, seguime por WhatsApp (https://wa.me/5493516362618) y vemos demoras. ¡Preguntame cualquier cosa!'
+          },
+          {
+            id: '3d-3',
+            title: 'Seguimiento cercano',
+            category: 'Seguimiento',
+            text: '¡Hola! ¿Cómo vas? Te escribo por la consulta que me hiciste: quería saber si todavía te interesa o si querés que veamos algún otro. Cualquier cosa me decís.'
+          },
+          {
+            id: '3d-4',
+            title: 'Seguimiento corto',
+            category: 'Seguimiento',
+            text: '¡Hola! ¿Cómo andás? Paso por la consulta que me hiciste, ¿sigue en pie o preferís que miremos otra opción?'
+          },
+          {
+            id: '3d-5',
+            title: 'Punto de entrega y envíos',
+            category: 'Entregas e Info',
+            text: 'Estamos por zona Ruta 20. Hacemos punto de entrega en el Chango Más de Ruta 20 o enviamos por Uber Envíos. Cualquier duda avisame por WhatsApp: https://wa.me/5493516362618'
+          }
+        ]
+      },
+      'i180': {
+        name: 'i180 Store',
+        phoneDisplay: '351 665-7984',
+        waLink: 'https://wa.me/5493516657984',
+        themeClass: 'theme-i180',
+        categories: ['Todos', 'Productos', 'Seguimiento', 'Entregas e Info', 'Reparaciones/Otros'],
+        defaults: [
+          {
+            id: 'i180-1',
+            title: 'Billetera MagSafe - Amable',
+            category: 'Productos',
+            text: '¡Hola! ¿Cómo estás? La billetera MagSafe sale $12.500. Si querés que te pase más detalles, colores disponibles o coordinar entrega, escribime por WhatsApp al 351 665-7984 (https://wa.me/5493516657984). ¡Cualquier duda decime!'
+          },
+          {
+            id: 'i180-2',
+            title: 'Billetera MagSafe - Corta',
+            category: 'Productos',
+            text: '¡Hola! La billetera MagSafe está $12.500. Si te interesa, escribime por WhatsApp (https://wa.me/5493516657984) y coordinamos.'
+          },
+          {
+            id: 'i180-3',
+            title: 'Promo Billetera + Funda MagSafe - Amable',
+            category: 'Productos',
+            text: '¡Hola! ¿Cómo estás? Tenemos una promo buenísima: la billetera MagSafe junto con una funda MagSafe te queda en $20.000. Si te sirve, pasate por WhatsApp al 351 665-7984 (https://wa.me/5493516657984) y vemos el modelo de tu celu y stock.'
+          },
+          {
+            id: 'i180-4',
+            title: 'Promo Billetera + Funda MagSafe - Corta',
+            category: 'Productos',
+            text: '¡Hola! La promo de billetera MagSafe + funda MagSafe sale $20.000. Escribime por WhatsApp (https://wa.me/5493516657984) con el modelo de tu celu y te confirmo stock.'
+          },
+          {
+            id: 'i180-5',
+            title: 'Promo Billetera + Vidrio Templado - Amable',
+            category: 'Productos',
+            text: '¡Hola! ¿Cómo estás? Te contamos que tenemos en promo la billetera MagSafe + vidrio templado a $16.500. Si te interesa aprovecharla, escribime por WhatsApp al 351 665-7984 (https://wa.me/5493516657984) y lo coordinamos.'
+          },
+          {
+            id: 'i180-6',
+            title: 'Promo Billetera + Vidrio Templado - Corta',
+            category: 'Productos',
+            text: '¡Hola! La promo de billetera MagSafe + vidrio templado sale $16.500. Escribime por WhatsApp (https://wa.me/5493516657984) y te digo disponibilidad para tu modelo.'
+          },
+          {
+            id: 'i180-7',
+            title: 'Seguimiento cercano',
+            category: 'Seguimiento',
+            text: '¡Hola! ¿Cómo vas? Te escribo por la consulta que me hiciste: quería saber si todavía te interesa o si querés que veamos algún otro producto o promo. Cualquier cosa me decís.'
+          },
+          {
+            id: 'i180-8',
+            title: 'Seguimiento corto',
+            category: 'Seguimiento',
+            text: '¡Hola! ¿Cómo andás? Paso por la consulta que me hiciste, ¿sigue en pie o preferís que miremos otra opción?'
+          }
+        ]
+      }
+    };
+
+    let currentBusiness = '3dtown';
+    let currentCategory = 'Todos';
+
+    function getStorageKey(biz) {
+      return `quick_replies_${biz}`;
+    }
+
+    function loadMessages(biz) {
+      const raw = localStorage.getItem(getStorageKey(biz));
+      if (!raw) {
+        localStorage.setItem(getStorageKey(biz), JSON.stringify(BUSINESSES[biz].defaults));
+        return [...BUSINESSES[biz].defaults];
+      }
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return [...BUSINESSES[biz].defaults];
+      }
+    }
+
+    function saveAllMessages(biz, list) {
+      localStorage.setItem(getStorageKey(biz), JSON.stringify(list));
+    }
+
+    function switchBusiness(biz) {
+      currentBusiness = biz;
+      currentCategory = 'Todos';
+      document.getElementById('searchInput').value = '';
+
+      const info = BUSINESSES[biz];
+      document.body.className = info.themeClass;
+      document.getElementById('brandTitle').textContent = info.name;
+      document.getElementById('brandSubtitle').textContent = `Respuestas rápidas • WhatsApp: ${info.phoneDisplay}`;
+
+      document.getElementById('switch3d').classList.toggle('active', biz === '3dtown');
+      document.getElementById('switchI180').classList.toggle('active', biz === 'i180');
+
+      renderCategories();
+      renderMessages();
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('categoryTabs');
+      const cats = BUSINESSES[currentBusiness].categories;
+      container.innerHTML = '';
+      cats.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'tab' + (cat === currentCategory ? ' active' : '');
+        btn.textContent = cat;
+        btn.onclick = () => {
+          currentCategory = cat;
+          renderCategories();
+          renderMessages();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderMessages() {
+      const grid = document.getElementById('messagesGrid');
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const messages = loadMessages(currentBusiness);
+
+      const filtered = messages.filter(m => {
+        const matchCat = currentCategory === 'Todos' || m.category === currentCategory;
+        const matchQuery = !query || m.title.toLowerCase().includes(query) || m.text.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      grid.innerHTML = '';
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty-state">No hay mensajes que coincidan con tu búsqueda.</div>';
+        return;
+      }
+
+      filtered.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-header">
+            <div class="card-title">${escapeHtml(m.title)}</div>
+            <span class="badge">${escapeHtml(m.category)}</span>
+          </div>
+          <div class="card-body">${escapeHtml(m.text)}</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm" onclick="copyText('${m.id}', this)">Copiar</button>
+            <div class="card-actions-right">
+              <button class="btn btn-outline btn-sm" onclick="openModal('${m.id}')">Editar</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteMessage('${m.id}')">Borrar</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function copyText(id, btn) {
+      const messages = loadMessages(currentBusiness);
+      const item = messages.find(m => m.id === id);
+      if (!item) return;
+
+      const finish = () => {
+        const old = btn.textContent;
+        btn.textContent = '¡Copiado!';
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(item.text).then(finish).catch(() => fallbackCopy(item.text, finish));
+      } else {
+        fallbackCopy(item.text, finish);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function openModal(id = null) {
+      const backdrop = document.getElementById('modalBackdrop');
+      const select = document.getElementById('msgCategory');
+      const cats = BUSINESSES[currentBusiness].categories.filter(c => c !== 'Todos');
+      select.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+
+      if (id) {
+        const item = loadMessages(currentBusiness).find(m => m.id === id);
+        if (!item) return;
+        document.getElementById('modalTitle').textContent = 'Editar mensaje';
+        document.getElementById('editId').value = item.id;
+        document.getElementById('msgTitle').value = item.title;
+        document.getElementById('msgCategory').value = item.category;
+        document.getElementById('msgText').value = item.text;
+      } else {
+        document.getElementById('modalTitle').textContent = 'Nuevo mensaje';
+        document.getElementById('editId').value = '';
+        document.getElementById('msgTitle').value = '';
+        document.getElementById('msgText').value = '';
+      }
+
+      backdrop.classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function insertWhatsApp() {
+      const textarea = document.getElementById('msgText');
+      const link = BUSINESSES[currentBusiness].waLink;
+      textarea.value = textarea.value ? `${textarea.value} (${link})` : link;
+      textarea.focus();
+    }
+
+    function saveMessage(e) {
+      e.preventDefault();
+      const id = document.getElementById('editId').value;
+      const title = document.getElementById('msgTitle').value.trim();
+      const category = document.getElementById('msgCategory').value;
+      const text = document.getElementById('msgText').value.trim();
+
+      const list = loadMessages(currentBusiness);
+      if (id) {
+        const idx = list.findIndex(m => m.id === id);
+        if (idx !== -1) list[idx] = { id, title, category, text };
+      } else {
+        list.unshift({ id: 'msg-' + Date.now(), title, category, text });
+      }
+
+      saveAllMessages(currentBusiness, list);
+      closeModal();
+      renderMessages();
+    }
+
+    function deleteMessage(id) {
+      if (!confirm('¿Seguro que querés borrar este mensaje?')) return;
+      const list = loadMessages(currentBusiness).filter(m => m.id !== id);
+      saveAllMessages(currentBusiness, list);
+      renderMessages();
+    }
+
+    function resetCurrentBusiness() {
+      if (!confirm(`¿Querés restaurar los mensajes originales de ${BUSINESSES[currentBusiness].name}? Se perderán tus cambios.`)) return;
+      saveAllMessages(currentBusiness, BUSINESSES[currentBusiness].defaults);
+      renderMessages();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    switchBusiness('3dtown');
+  </script>
+</body>
+</html>
+```[cite: 3]
+
+¿Querés agregar algún mensaje nuevo o cambiar algún dato de **3D Town** o **i180 Store** para la próxima vuelta?
